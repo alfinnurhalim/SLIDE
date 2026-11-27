@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+data/
+output/
+results/
+runs/
+weights/
+
+*.pth
+*.pt
+*.pth.tar
+*.zip

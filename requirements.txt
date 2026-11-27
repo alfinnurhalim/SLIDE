@@ -1,0 +1,15 @@
+torch==2.2.0
+torchvision==0.17.0
+numpy<2
+scipy
+scikit-image
+pyyaml
+pillow
+tqdm
+gdown
+
+# Downstream detection (experiments/rtts_yolov8)
+ultralytics
+pycocotools
+pandas
+matplotlib

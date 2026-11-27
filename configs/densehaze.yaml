@@ -1,0 +1,28 @@
+# Dense-HAZE, dataset-specific training (Table 6).
+# Exact settings of the reported run.
+
+# Model
+n_block: 3
+n_flow: 8
+attention: CBAM        # set to null to disable CBAM gating (no latent edit)
+img_w: 256
+img_h: 256
+
+# Training
+batch_size: 2
+aug: true              # random horizontal flip + 0/90/180/270 rotation
+lr: 0.00004            # Adam
+lr_steps: [100]        # milestones in iterations (not epochs)
+lr_mults: 0.5
+total_epoch: 120
+seed: 0
+
+# Loss: content_weight * L1(VGG relu1_1, relu2_1) + p_weight * L1(pixel)
+content_weight: 1.0
+p_weight: 1.0
+vgg: ./weights/vgg_normalised.pth
+
+# Monitoring
+val_freq: 10
+test_freq: 10
+output: ./output

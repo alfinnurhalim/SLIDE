@@ -1,0 +1,30 @@
+# O-HAZE main model (Tables 4, 9, 10): RESIDE pre-training, then O-HAZE fine-tuning.
+# Training settings follow Table 3 of the paper.
+# Fine-tune with: python train.py --config configs/ohaze.yaml --data-root data/O-HAZE \
+#                 --init output/reside_sots/checkpoints/last.pth.tar
+
+# Model
+n_block: 3
+n_flow: 8
+attention: CBAM
+img_w: 256
+img_h: 256
+
+# Training
+batch_size: 8
+aug: true
+lr: 0.0002
+lr_step_epochs: [50, 100, 150]   # x0.5 every 50 epochs
+lr_mults: 0.5
+total_epoch: 200
+seed: 0
+
+# Loss
+content_weight: 1.0
+p_weight: 1.0
+vgg: ./weights/vgg_normalised.pth
+
+# Monitoring
+val_freq: 10
+test_freq: 10
+output: ./output

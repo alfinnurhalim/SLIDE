@@ -1,0 +1,28 @@
+# SLIDE-Lite: 1 block, 4 flows (Tables 9, 10).
+# Training settings follow Table 3 of the paper.
+
+# Model
+n_block: 1
+n_flow: 4
+attention: CBAM
+img_w: 256
+img_h: 256
+
+# Training
+batch_size: 8
+aug: true
+lr: 0.0002
+lr_step_epochs: [50, 100, 150]   # x0.5 every 50 epochs
+lr_mults: 0.5
+total_epoch: 200
+seed: 0
+
+# Loss
+content_weight: 1.0
+p_weight: 1.0
+vgg: ./weights/vgg_normalised.pth
+
+# Monitoring
+val_freq: 10
+test_freq: 10
+output: ./output
